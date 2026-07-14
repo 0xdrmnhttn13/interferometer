@@ -1,0 +1,20 @@
+[
+  {
+    "id": "orderservice-callers",
+    "prompt": "This Go service is indexed by a symbol-graph tool (mcp__propagator__get_symbol, mcp__propagator__get_callers, mcp__propagator__get_dependencies). Try those tools FIRST to navigate; fall back to Read/grep only if they return nothing. Task: locate the function where an order is validated/placed, then list every function that directly calls it. Answer with file:line for each.",
+    "cwd": "/Users/order",
+    "notes": "propagator single-service (focus task)"
+  },
+  {
+    "id": "risk-limit-search",
+    "prompt": "This Go service is indexed by a semantic code-search tool (mcp__braket__semantic_search) and a symbol-graph tool (mcp__propagator__get_symbol). Try those tools FIRST to navigate; fall back to Read/grep only if they return nothing. Task: find where risk or position limits are checked before an order is accepted, and summarize the validation logic. Answer with file:line.",
+    "cwd": "/Users/risk",
+    "notes": "braket semantic search (conceptual task)"
+  },
+  {
+    "id": "cross-service-impact",
+    "prompt": "This workspace holds several Go microservices (orderservice, riskmanagementservice) plus SQL procedures. They are indexed by a symbol-graph tool that traces dependencies ACROSS services and across the MQ/SQL boundary (mcp__propagator__get_impact, mcp__propagator__get_callers, mcp__propagator__get_dependencies). Try those tools FIRST; fall back to grep/Read only if they return nothing. Task: starting from CheckNewOrder in _orderservice (internal/rms/repo/rms.go), determine its blast radius — which functions/procedures across ALL services and SQL would be affected if it changes. Group the answer by service, with file:line.",
+    "cwd": "/Users/work",
+    "notes": "propagator cross-service blast radius (its unique strength)"
+  }
+]
